@@ -55,8 +55,9 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
 .clock{font:700 clamp(52px,9vw,84px)/1 "IBM Plex Sans Arabic";color:var(--deep);font-variant-numeric:tabular-nums}
 .bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:14px 0}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
-.cue{font-size:clamp(19px,2.4vw,24px);line-height:1.7;color:var(--ink);min-height:5.2em;border-inline-start:4px solid var(--acc);padding-inline-start:16px}
+.cue{font-size:clamp(19px,2.4vw,23px);line-height:1.75;color:var(--ink);min-height:7em;border-inline-start:4px solid var(--acc);padding-inline-start:16px}
 ol.steps{padding-inline-start:1.3em;margin:10px 0 0;color:var(--mute)}
+ol.steps li{margin-bottom:6px}.tag{display:inline-block;font-size:12.5px;font-weight:700;background:var(--soft);color:var(--deep);border-radius:99px;padding:0 10px;margin-inline-end:8px;vertical-align:middle}
 ol.steps li.on{color:var(--ink);font-weight:700}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* do / dont */
@@ -129,14 +130,16 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
    <div class="ctl">
     <button class="pri" id="go">ابدأ الجلسة</button>
     <button id="reset">إعادة</button>
-    <select id="dur" aria-label="المدة"><option value="3">3 دقائق</option><option value="5" selected>5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option></select>
+    <select id="dur" aria-label="المدة"><option value="3">3 دقائق</option><option value="5" selected>5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="25">25 دقيقة</option><option value="30">30 دقيقة</option></select>
     <button id="bell" aria-pressed="true" class="chip">الجرس</button>
+    <button id="imgT" aria-pressed="true" class="chip" hidden>تخيّل الموجات</button>
    </div>
   </div>
   <div>
    <h3 id="ptitle"></h3>
    <div class="cue" id="cue" aria-live="polite"></div>
    <ol class="steps" id="steps"></ol>
+   <p class="note" id="bnote" hidden style="margin-top:14px"><b>عن هذه الجلسة:</b> تمزج مسح الجسد (ممارسة يقظة) بالتخيّل الموجَّه (تقنية مختلفة تقوم على توليد صور ذهنية). أبقيتُ الطابعين مميَّزين بوسوم «تخيّل» و«تأمّل»، ويمكنك إيقاف التخيّل لممارسة مسح جسد خالص. أظهر ميتا-تحليل لتسع تجارب أثراً كبيراً للتخيّل الموجَّه على القلق لدى مرضى السرطان (SMD = −1.30)، لكن العينات صغيرة (30–208) ولا يوجد بروتوكول موحَّد للجلسات (Bozkurt-Duman et al., 2025)، فالرقم مرشّح للتضخّم ولا يُعمَّم. أما «طرد» الأفكار السلبية فصيغ هنا كـ«سماح لها بأن تمضي» لا كصراع معها؛ وهذا اختيار نابع من مبدأ اليقظة (الملاحظة غير الحاكمة)، لا من دليل على ضرر الكبت: فمراجعة حديثة تخلص إلى أن الأثر العكسي لكبت الأفكار لم يُثبَت بشكل مقنع لدى الأصحاء، وأن الكبت قد يكون تكيّفياً بحسب السياق والفرد (Niczyporuk, 2025).</p>
   </div>
  </div>
 </div></section>
@@ -211,14 +214,16 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 
 <section id="refs"><div class="w">
  <h2>المراجع (APA 7)</h2>
- <p class="note">جميع المراجع تحقّقتُ من وجودها وبياناتها في PubMed. <b>تنبيه منهجي:</b> لم يتسنَّ لي التحقق من تصنيف الربع (Q1/Q2) مباشرة من قاعدة Web of Science/JCR لعدم توفر الوصول إليها؛ يُرجى التحقق منه قبل الاستشهاد الأكاديمي. المرجعان المؤرخان في 2023 (Fincham، Galante) يقعان خارج نافذة السنوات الثلاث الأخيرة بقليل، وأُبقي عليهما لقوة تصميمهما (ميتا-تحليل لتجارب عشوائية، وتحليل بيانات فردية مسجّل مسبقاً)، وكذلك Yadav (2023) لأنه من القلائل الموثِّقين لحالات ذهان.</p>
+ <p class="note">جميع المراجع (12) تحقّقتُ من وجودها وبياناتها في PubMed. <b>تنبيه منهجي:</b> لم يتسنَّ لي التحقق من تصنيف الربع (Q1/Q2) مباشرة من قاعدة Web of Science/JCR لعدم توفر الوصول إليها؛ يُرجى التحقق منه قبل الاستشهاد الأكاديمي. المرجعان المؤرخان في 2023 (Fincham، Galante) يقعان خارج نافذة السنوات الثلاث الأخيرة بقليل، وأُبقي عليهما لقوة تصميمهما (ميتا-تحليل لتجارب عشوائية، وتحليل بيانات فردية مسجّل مسبقاً)، وكذلك Yadav (2023) لأنه من القلائل الموثِّقين لحالات ذهان.</p>
  <ol class="refs">
+  <li>Bozkurt-Duman, C., Arici-Türk, H., Erbay-Dalli, Ö., &amp; Yildirim, Y. (2025). The effectiveness of guided imagery on psychological outcomes and quality of life in cancer patients: A systematic review and meta-analysis. <i>Supportive Care in Cancer, 33</i>(11), 952. <a href="https://doi.org/10.1007/s00520-025-10016-8">https://doi.org/10.1007/s00520-025-10016-8</a></li>
   <li>Burgess, D. J., Calvert, C., Bangerter, A., Branson, M., Cross, L. J. S., Evans, R., Ferguson, J. E., Friedman, J. K., Hagel Campbell, E. M., Haley, A. C., Hennessy, S., Kraft, C., Mahaffey, M., Matthias, M. S., Meis, L. A., Serpa, J. G., Taylor, S. L., &amp; Taylor, B. C. (2024). Do mindfulness interventions cause harm? Findings from the Learning to Apply Mindfulness to Pain (LAMP) pragmatic clinical trial. <i>Pain Medicine, 25</i>(Suppl. 1), S68–S76. <a href="https://doi.org/10.1093/pm/pnae056">https://doi.org/10.1093/pm/pnae056</a></li>
   <li>Canby, N. K., Cosby, E. A., Palitsky, R., Kaplan, D. M., Lee, J., Mahdavi, G., Lopez, A. A., Goldman, R. E., Eichel, K., Lindahl, J. R., &amp; Britton, W. B. (2025). Childhood trauma and subclinical PTSD symptoms predict adverse effects and worse outcomes across two mindfulness-based programs for active depression. <i>PLOS ONE, 20</i>(1), e0318499. <a href="https://doi.org/10.1371/journal.pone.0318499">https://doi.org/10.1371/journal.pone.0318499</a></li>
   <li>Fincham, G. W., Strauss, C., Montero-Marin, J., &amp; Cavanagh, K. (2023). Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. <i>Scientific Reports, 13</i>(1), 432. <a href="https://doi.org/10.1038/s41598-022-27247-y">https://doi.org/10.1038/s41598-022-27247-y</a></li>
   <li>Galante, J., Friedrich, C., Collaboration of Mindfulness Trials (CoMinT), Dalgleish, T., Jones, P. B., &amp; White, I. R. (2023). Systematic review and individual participant data meta-analysis of randomized controlled trials assessing mindfulness-based programs for mental health promotion. <i>Nature Mental Health, 1</i>(7), 462–476. <a href="https://doi.org/10.1038/s44220-023-00081-5">https://doi.org/10.1038/s44220-023-00081-5</a></li>
   <li>Jovanovic, B., &amp; Garfin, D. R. (2024). Can mindfulness-based interventions reduce PTSD symptoms? An umbrella review. <i>Journal of Anxiety Disorders, 104</i>, 102859. <a href="https://doi.org/10.1016/j.janxdis.2024.102859">https://doi.org/10.1016/j.janxdis.2024.102859</a></li>
   <li>Linardon, J., Messer, M., Goldberg, S. B., &amp; Fuller-Tyszkiewicz, M. (2024). The efficacy of mindfulness apps on symptoms of depression and anxiety: An updated meta-analysis of randomized controlled trials. <i>Clinical Psychology Review, 107</i>, 102370. <a href="https://doi.org/10.1016/j.cpr.2023.102370">https://doi.org/10.1016/j.cpr.2023.102370</a></li>
+  <li>Niczyporuk, A. (2025). The effectiveness and adaptiveness of suppressing unwanted thoughts. <i>Psychonomic Bulletin &amp; Review, 33</i>(1), 5. <a href="https://doi.org/10.3758/s13423-025-02763-w">https://doi.org/10.3758/s13423-025-02763-w</a></li>
   <li>Sharpe, L., Richmond, B., Menzies, R. E., Forrest, D., Crombez, G., &amp; Colagiuri, B. (2024). A synthesis of meta-analyses of mindfulness-based interventions in pain. <i>Pain, 165</i>(1), 18–28. <a href="https://doi.org/10.1097/j.pain.0000000000002997">https://doi.org/10.1097/j.pain.0000000000002997</a></li>
   <li>Solomonova, E., Lindahl, J. R., Gold, I., Cooper, D. J., Little, C., Arteca, D., Cao, C., &amp; Britton, W. B. (2025). "I was trying to save the world": Delusion-like ideation and associated impacts reported by Western practitioners of Buddhist meditation. <i>Frontiers in Psychology</i>. <a href="https://doi.org/10.3389/fpsyg.2025.1644684">https://doi.org/10.3389/fpsyg.2025.1644684</a></li>
   <li>Yadav, J., Bhardwaj, A., Jangid, P., Singh, P., &amp; Gupta, R. (2023). Meditation—A slippery slope for psychosis: A case series with review of evidence. <i>The Journal of Nervous and Mental Disease</i>. <a href="https://doi.org/10.1097/NMD.0000000000001656">https://doi.org/10.1097/NMD.0000000000001656</a></li>
@@ -279,15 +284,32 @@ const PR=[
   'كل عودة هي التمرين نفسه، وليست فشلاً. كن لطيفاً مع نفسك كما تكون مع صديق.',
   'وسّع الانتباه ليشمل الجسد كله وهو يتنفس.',
   'استعد للختام: لاحظ الأصوات من حولك، حرّك أصابعك، وافتح عينيك متى شئت.']},
- {id:'body',t:'مسح الجسد',s:'تنقّل الانتباه عبر الجسد ببطء، مع ملاحظة الأحاسيس كما هي.',steps:[
-  'استلقِ على ظهرك أو اجلس. دع جسدك يستند إلى ما تحته.',
-  'وجّه الانتباه إلى أصابع القدم اليسرى: حرارة، برودة، وخز، ضغط، أو لا شيء. «لا شيء» ملاحظة صحيحة أيضاً.',
-  'انتقل إلى باطن القدم والكعب والكاحل، ثم الساق والركبة والفخذ.',
-  'كرّر ذلك مع الساق اليمنى من الأصابع حتى الفخذ.',
-  'لاحظ الحوض وأسفل الظهر والبطن، وحركة البطن مع التنفس.',
-  'انتقل إلى الصدر وأعلى الظهر والكتفين. إن وجدت توتراً فلاحظه دون محاولة إزالته بالقوة.',
-  'الذراعان واليدان والأصابع، ثم الرقبة والفك والوجه وفروة الرأس.',
-  'اشعر بالجسد كاملاً يتنفس كوحدة واحدة. ثم عُد ببطء وحرّك جسدك.']},
+ {id:'body',t:'مسح الجسد التأملي',s:'جلسة موسّعة (15–30 دقيقة) تجمع مسح الجسد مع تأمل وتخيّل اختياري لموجات السكينة، وطريقة لطيفة للتعامل مع الأفكار السلبية.',rec:20,steps:[
+  {x:'استلقِ على ظهرك على سطح مريح، الذراعان بجانبك والكفّان للأعلى، أو اجلس على كرسي والقدمان على الأرض. أغمض عينيك أو اخفض نظرك. لا شيء مطلوب منك الآن سوى الحضور.',w:1.2,g:'set'},
+  {x:'لاحظ ثقل جسدك وهو يستند إلى ما تحته: الكعبين، والساقين، والظهر، والرأس. مع كل زفير اسمح له أن يستند أكثر قليلاً، كأن الأرض تحملك عنك.',w:1.2,g:'set'},
+  {x:'ضع نيّتك للجلسة: لستَ هنا لتصل إلى حالة خاصة أو لتصلح شيئاً، بل لتتعرّف على جسدك كما هو الآن، بفضول ولطف، جزءاً بعد جزء.',w:1,g:'ct'},
+  {x:'تخيّل أنك مستلقٍ على شاطئ دافئ عند الغروب، وأمامك بحر هادئ. استمع في خيالك لصوت الموج يقترب ويبتعد ببطء، بإيقاع يشبه إيقاع تنفسك. إن لم تتضح الصورة فيكفيك الإحساس بالإيقاع.',w:1.3,g:'img'},
+  {x:'مع كل شهيق تقترب موجة من السكينة حتى تلامس أطراف قدميك، ومع كل زفير تنسحب بهدوء. لا تتحكم في التنفس؛ دع الموجة هي التي تتبع تنفسك.',w:1.2,g:'img'},
+  {x:'وجّه انتباهك إلى أصابع القدم اليسرى: الإبهام، ثم الأصابع الصغيرة، والمسافات بينها. هل تشعر بدفء أو برودة أو وخز أو ملامسة الجورب؟ إن لم تشعر بشيء، فـ«لا شيء» ملاحظة صحيحة تماماً.',w:1.3},
+  {x:'انتقل إلى باطن القدم اليسرى، ثم الكعب ونقطة ضغطه على الأرض، ثم ظهر القدم والكاحل. لاحظ الأحاسيس كما هي، دون أن تصفها بأنها جيدة أو سيئة.',w:1.3},
+  {x:'اصعد ببطء إلى الساق اليسرى: ربلة الساق وثقلها، القصبة، الركبة من الأمام ومن الخلف، ثم الفخذ كله. لاحظ أين يلامس الجسد الأرض وأين يلامس الهواء.',w:1.6},
+  {x:'تخيّل الموجة الدافئة ترتفع مع الشهيق فتغمر الساق اليسرى كلها، ومع الزفير تنسحب ببطء. لا تطلب من الساق أن ترتخي؛ فقط لاحظ ما يحدث حين تمر الموجة.',w:1.1,g:'img'},
+  {x:'انقل انتباهك إلى القدم اليمنى: الأصابع، ثم باطن القدم والكعب، ثم ظهر القدم والكاحل. لاحظ هل تختلف الأحاسيس عن القدم اليسرى؟ مجرد ملاحظة، دون مقارنة حاكمة.',w:1.3},
+  {x:'اصعد إلى الساق اليمنى: ربلة الساق، والقصبة، والركبة، ثم الفخذ. إن شرد ذهنك في أي لحظة، فلحظة إدراك الشرود هي اليقظة نفسها؛ عُد بلطف إلى حيث توقفت.',w:1.6},
+  {x:'دع موجة السكينة تغمر الساق اليمنى مع الشهيق، ثم تنسحب مع الزفير. اشعر بالساقين معاً الآن، ثقيلتين ومستندتين.',w:1.1,g:'img'},
+  {x:'وجّه الانتباه إلى الحوض والوركين، ثم أسفل الظهر. أسفل الظهر موضع شائع للتوتر؛ إن وجدت شداً أو ألماً، فتنفّس نحوه ولاحظ شكله وحدوده وشدته، بدل محاولة إزالته بالقوة.',w:1.6},
+  {x:'انتقل إلى البطن: لاحظ ارتفاعه مع الشهيق وانخفاضه مع الزفير. ابقَ هنا عدة أنفاس. البطن مرساة يمكنك العودة إليها في أي وقت خلال الجلسة.',w:1.4},
+  {x:'وقفة مع الأفكار: لعلّ أفكاراً مزعجة قد ظهرت — قلق، أو لوم للنفس، أو ذكرى مؤلمة. لا تجادلها ولا تطاردها ولا تلُم نفسك على ظهورها. سمِّها بهدوء: «هذه فكرة قلق»، «هذا حكم على نفسي».',w:1.4,g:'th'},
+  {x:'ضع الفكرة في خيالك على سطح الموجة، ومع الزفير دع الموجة تحملها بعيداً نحو الأفق. لستَ مطالباً بإبعادها بالقوة؛ أنت تسمح لها بأن تمضي. إن عادت، فهي موجة أخرى؛ كرّر بلطف، ثم عُد إلى الجسد.',alt:'تخيّل الفكرة غيمة تعبر سماء الذهن: تراها، وتعرف أنها فكرة وليست حقيقة بالضرورة، وتدعها تمضي مع الزفير. إن عادت فلا بأس؛ لاحظها مجدداً، ثم عُد إلى إحساس البطن.',w:1.5,g:'th'},
+  {x:'انتقل إلى الصدر: حركة الأضلاع مع التنفس، وربما نبض القلب إن أمكن الإحساس به. ثم أعلى الظهر، ولوحا الكتف وهما يلامسان الأرض.',w:1.4},
+  {x:'الكتفان، ثم الذراعان معاً: العضد، والمرفق، والساعد، والرسغ، ثم الكفّان، وأخيراً كل إصبع حتى أطرافه. لاحظ أي نبض أو دفء أو وخز في الأصابع.',w:1.6},
+  {x:'دع الموجة ترتفع مع الشهيق لتغمر الذراعين واليدين حتى أطراف الأصابع، ثم تنسحب مع الزفير. لاحظ ما يبقى بعد انسحابها.',w:1.1,g:'img'},
+  {x:'الرقبة والحلق، ثم الفك: هل الأسنان مطبقة؟ هل اللسان ملتصق بسقف الفم؟ لاحظ دون تصحيح قسري؛ وإن انفرج الفك وحده فلا بأس.',w:1.3},
+  {x:'الوجه: الشفتان، والخدّان، والأنف وهواء التنفس البارد عند الشهيق والدافئ عند الزفير، ثم العينان والجفون، والجبين، وأخيراً فروة الرأس وقمته.',w:1.6},
+  {x:'وسّع الانتباه ليشمل الجسد كله دفعة واحدة: من قمة الرأس حتى أطراف القدمين، جسداً واحداً يتنفس. استقرّ في هذا الوعي الواسع، دون تركيز على جزء بعينه.',w:1.6,g:'ct'},
+  {x:'تأمّل لحظة: هذا الجسد يتنفس دون أن تطلب منه، ويحملك كل يوم. إن حضر شعور بالامتنان أو السكينة فأفسح له المجال؛ وإن لم يحضر فهذا أيضاً جزء صادق من الخبرة.',w:1.4,g:'ct'},
+  {x:'دع الموجة الأخيرة تأتي وتذهب ببطء… ثم دع صورة البحر تتلاشى تدريجياً، وعُد إلى إيقاع تنفسك الطبيعي كما هو.',w:1,g:'img'},
+  {x:'للختام: عمّق تنفسك قليلاً، وحرّك أصابع اليدين والقدمين، وتمطَّ إن رغبت. إن كنت مستلقياً فاستدر على جانبك قبل النهوض. احمل شيئاً من هذا الانتباه الهادئ إلى ما بعد الجلسة.',w:1.1,g:'set'}]},
  {id:'walk',t:'المشي اليقظ',s:'لمن يجد الجلوس صعباً، أو كبديل عند النعاس أو القلق.',steps:[
   'قف في مكان يسمح بالمشي 10–15 خطوة ذهاباً وإياباً. قف ثابتاً ولاحظ وزن جسدك على قدميك.',
   'ابدأ بالمشي أبطأ من المعتاد. لاحظ رفع القدم، وتحريكها، ووضعها.',
@@ -303,22 +325,28 @@ const PR=[
   'لاحظ المشاعر: أين تشعر بها في الجسد؟ ما لونها أو شدتها؟',
   'إن شعرت بالتشتت الشديد، عُد إلى التنفس كمرساة ثم افتح الانتباه من جديد.',
   'اختم بالعودة إلى التنفس ثم إلى الغرفة.']}];
-let cur=store.get('prac','breath'),run=false,el=0,last=0,iv=0,lastStep=-1;
+let img=store.get('img',true),cur=store.get('prac','breath'),run=false,el=0,last=0,iv=0,lastStep=-1;
 const P=()=>PR.find(p=>p.id===cur);
 function drawList(){$('plist').innerHTML=PR.map(p=>`<button class="card pcard" data-k="${p.id}" aria-pressed="${p.id===cur}"><h3>${p.t}</h3><span>${p.s}</span></button>`).join('')}
 function total(){return +$('dur').value*60}
+const TAG={img:'تخيّل',th:'الأفكار',ct:'تأمّل',set:'استقرار'};
+function S(){return P().steps.map(v=>typeof v==='string'?{x:v,w:1}:v).filter(v=>img||v.g!=='img').map(v=>({...v,x:(!img&&v.alt)?v.alt:v.x}))}
 function render(){
- const p=P(),T=total(),n=p.steps.length,i=Math.min(n-1,Math.floor(el/T*n));
+ const p=P(),T=total(),st=S(),W=st.reduce((a,v)=>a+v.w,0);let acc=0,i=st.length-1;const f=el/T*W;
+ for(let j=0;j<st.length;j++){acc+=st[j].w;if(f<acc){i=j;break}}
+ const live=run||el>0,b=v=>v.g?`<span class="tag">${TAG[v.g]}</span>`:'';
  $('ptitle').textContent=p.t;$('clk').textContent=mmss(T-el);$('prog').style.width=(el/T*100)+'%';
- $('steps').innerHTML=p.steps.map((s,j)=>`<li class="${j===i&&(run||el>0)?'on':''}">${s}</li>`).join('');
- $('cue').textContent=(run||el>0)?p.steps[i]:'اضغط «ابدأ الجلسة» حين تكون مستعداً. ستظهر هنا التعليمة الحالية.';
+ $('steps').innerHTML=st.map((v,j)=>`<li class="${j===i&&live?'on':''}">${b(v)}${v.x}</li>`).join('');
+ $('cue').innerHTML=live?b(st[i])+st[i].x:'اضغط «ابدأ الجلسة» حين تكون مستعداً. ستظهر هنا التعليمة الحالية.';
+ const hasImg=p.steps.some(v=>v.g==='img');$('imgT').hidden=!hasImg;$('bnote').hidden=p.id!=='body';
  lastStep=i}
 function tick(){const now=performance.now();el+=(now-last)/1000;last=now;if(el>=total()){el=total();finish();return}render()}
 function start(){if(run){pause();return}run=true;last=performance.now();if(el===0)bell();iv=setInterval(tick,250);$('go').textContent='إيقاف مؤقت';render()}
 function pause(){run=false;clearInterval(iv);$('go').textContent='استئناف'}
 function reset(){run=false;clearInterval(iv);el=0;lastStep=-1;$('go').textContent='ابدأ الجلسة';render()}
 function finish(){clearInterval(iv);run=false;bell();logIt(P().t,+$('dur').value);render();$('cue').textContent='انتهت الجلسة. قبل أن تنهض: ما الذي لاحظته؟ لا توجد جلسة «ناجحة» أو «فاشلة» — الملاحظة هي الممارسة.';$('go').textContent='ابدأ من جديد';el=0}
-$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;cur=b.dataset.k;store.set('prac',cur);drawList();reset()});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;cur=b.dataset.k;store.set('prac',cur);if(P().rec&&+$('dur').value<P().rec){$('dur').value=String(P().rec)}drawList();reset()});
+$('imgT').setAttribute('aria-pressed',String(img));$('imgT').addEventListener('click',()=>{img=!img;$('imgT').setAttribute('aria-pressed',String(img));store.set('img',img);render()});
 $('go').addEventListener('click',start);$('reset').addEventListener('click',reset);
 $('dur').value=String(store.get('dur',5));$('dur').addEventListener('change',()=>{store.set('dur',+$('dur').value);reset()});
 $('bell').setAttribute('aria-pressed',String(store.get('bell',true)));
